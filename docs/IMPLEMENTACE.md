@@ -302,7 +302,8 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   *Soubory:* `commands/transport/PunchState`, `PunchCommand`,
   `PunchStateTest`, `NovationImpulseExtension`.
 
-- [ ] **Data knob – drobná vylepšení** *(poznámky z implementace 16.11.2026)*
+- [x] **Data knob – drobná vylepšení** *(část hotová, část uzavřená jako
+  API/hardware limit, 28.11.2026)*
   a) Preference *Preview při otáčení* – **implementováno 28.11.**
   (`Preferences` „Preview while turning", kategorie Data knob, default
   off; deterministická sémantika: během otáčení = stav preference,
@@ -331,9 +332,11 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   `createPresetPage()` (18.11.): page model se rozbil → dead end.
   Poučky: deviceType() = třída; content type set() bez efektu v
   Bitwig 6; lokální API javadoc v `Bitwig Studio\resources\doc\control-surface\api`.
-  c) Experiment: stisk data knobu v PC režimu jako commit – zjistit, zda
-  press něco vysílá; „otoč → stiskni = nahrát" by bylo přesnější UX
-  než časovač 1,2 s.
+  c) **Press = commit – uzavřeno jako nevhodné/neimplementované**: podle
+  User Guide v5 je stisk Data knobu v Program Change režimu `Enter`, tedy
+  ukončí PC režim; není to samostatný program-change MIDI event. Přímý
+  commit přes tento stisk by proto kolidoval s firmwarem a nešel spolehlivě
+  zachytit v extensionu. Commit zůstává automaticky po cca 1,2 s nečinnosti.
 
 ## Údržba a infrastruktura
 
@@ -341,12 +344,14 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   rework na API 25, P0 funkce, data knob + wiring) 17.11.2026.
   Push čeká na fork `tlipinski/bitwig-novation-impulse` pod účtem `Binaryca`
   (origin ukazuje na původní repozitář).
-- [x] **CI** *(22.11.2026)* – GitHub Actions workflow (`.github/workflows/build.yml`):
+- [ ] **CI** *(workflow připraven lokálně, push blokuje token scope)* –
+  GitHub Actions workflow (`.github/workflows/build.yml`):
   JDK 21 (Temurin) + Maven, testy + artifact `.bwextension`; mrtvý
   `circle.yml` (CircleCI 1.0, openjdk11) smazán. Push workflow souboru
-  vyžaduje **`workflow` scope tokenu** (repo scope nestačí) — commit
-  `80fe562` čeká na scope, jinak push rejected. V `.gitignore` výjimky pro
-  `.github` (`.*` je ignoroval).
+  vyžaduje **`workflow` scope tokenu** (repo scope nestačí) — GitHub push
+  workflow souboru odmítá. V `.gitignore` jsou připravené výjimky pro
+  `.github` (`.*` jej původně ignoroval). Po přidání scope stačí workflow
+  pushnout a ověřit běh.
 - [x] **Release 1.4** *(17.11.2026)* – tag `v1.4` na `myfork/improvements`,
   changelog v README (Changes in 1.4), release + upload `.bwextension`
   vytvořeny přes GitHub API (uložený push token).
