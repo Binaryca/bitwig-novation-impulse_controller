@@ -284,3 +284,15 @@ note input includes:
 - Expression pedal (CC 11)
 - Sustain pedal (CC 64)
 - Drum pad notes and pad aftertouch
+
+The **Mod/expression target** preference controls the Mod Wheel (CC 1) and
+Expression pedal (CC 11) together:
+
+- **Note input** (default): both controls are routed through Bitwig's normal
+  note input, preserving the original behavior.
+- **Cursor parameter 1-8**: both controls write the selected cursor track
+  device's corresponding remote-control parameter directly.
+
+The preference is applied when the controller extension starts; restart the
+controller after changing it. If the selected remote-control slot is empty,
+the incoming CC is ignored.

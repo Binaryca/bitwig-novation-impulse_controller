@@ -50,6 +50,7 @@ public class NovationImpulseExtension extends ControllerExtension {
                 new FaderCursorCommand(controller, midiSend, sysexSend, faderSoftTakeover),
                 new FaderCommand(controller, midiSend, sysexSend, faderSoftTakeover),
                 new DataKnobCommand(controller),
+                new ExpressionTargetCommand(controller),
                 new DeviceOnOffCommand(controller, sysexSend),
                 new MasterFaderToggleCommand(controller, faderSoftTakeover, sysexSend),
                 new ClearAllMutesSolosCommand(controller, midiSend, sysexSend),
@@ -99,8 +100,8 @@ public class NovationImpulseExtension extends ControllerExtension {
         host.getMidiInPort(0).setSysexCallback(new SysexCallback(host, controller, prefs));
         host.getMidiInPort(1).setSysexCallback(new SysexCallback(host, controller, prefs));
 
-        createNoteInputs(host, 0);
-        createNoteInputs(host, 1);
+        createNoteInputs(host, 0, prefs);
+        createNoteInputs(host, 1, prefs);
 
         sysexSend.initController();
 
@@ -123,27 +124,22 @@ public class NovationImpulseExtension extends ControllerExtension {
 
     }
 
-    private NoteInput createNoteInputs(ControllerHost host, int index) {
+    private NoteInput createNoteInputs(ControllerHost host, int index, Preferences prefs) {
         String notePress = "90????";
         String noteRelease = "80????";
         String aftertouch = "D0????";
         String pitchWheel = "E0????";
-        String modWheel = "B201??";
-        String expressionPedal = "B20B??";
         String sustainPedal = "B240??";
         String padNote = "99????";
         String padVelocity = "D9????";
+        if (prefs.modExpressionTarget() < 0) {
+            return host.getMidiInPort(index).createNoteInput("Impulse Keyboard",
+                    notePress, noteRelease, aftertouch, pitchWheel, padNote,
+                    padVelocity, "B201??", "B20B??", sustainPedal);
+        }
         return host.getMidiInPort(index).createNoteInput("Impulse Keyboard",
-            notePress,
-            noteRelease,
-            aftertouch,
-            pitchWheel,
-            padNote,
-            padVelocity,
-            modWheel,
-            expressionPedal,
-            sustainPedal
-        );
+                notePress, noteRelease, aftertouch, pitchWheel, padNote,
+                padVelocity, sustainPedal);
     }
 
 }

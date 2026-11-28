@@ -342,6 +342,10 @@ The controller preferences contain:
   data knob browses (off by default). Auditioning loads the preset per step
   and grows Bitwig's memory during fast sweeps, which once caused an
   out-of-memory crash, so keep it off for quick browsing.
+- **Mod/expression target** - routes the Mod Wheel (CC 1) and Expression
+  pedal (CC 11) to the normal **Note input** (default), or to cursor remote
+  control parameter 1-8. Changing this setting requires restarting the
+  controller extension.
 - **Send template** - sends the SysEx template described above on demand.
 
 ## Troubleshooting

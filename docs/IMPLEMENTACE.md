@@ -245,9 +245,16 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   Vyžaduje: deklarovat další MIDI out porty v `NovationImpulseExtensionDefinition`,
   testovat na hardware, připravit fallback (revert na Mode B).
 
-- [ ] **Expression pedal / mod wheel – cílová volba**
-  Preference pro cíl CC 11 (aktuálně jde do note input). Zvážit mapování na
-  vybraný parametr; nejdřív zjistit, co Bitwig API nabízí (cursor controls).
+- [x] **Expression pedal / mod wheel – cílová volba** *(implementováno
+  28.11.2026)*
+  Preference `Mod/expression target` (`Note input` default nebo `Cursor
+  parameter 1–8`). CC 1 (Mod Wheel) a CC 11 (Expression pedal) se společně
+  routují buď do původního NoteInput, nebo přímo do odpovídajícího parametru
+  cursor remote-controls page. Preference se aplikuje při startu extensionu
+  → po změně restartovat controller. Prázdný remote slot se ignoruje. API
+  research: přímý „selected parameter“ neexistuje; 8 remote-control slotů
+  jsou jediný stabilní cursor target (`Parameter.set(data2, 127)`). 3 unit
+  testy parsování preference.
 
 - [ ] **Plná podpora Impulse 25 a 49**
   Projít mapování pro menší modely (1 fader, 0 tlačítek pod fadery), testy

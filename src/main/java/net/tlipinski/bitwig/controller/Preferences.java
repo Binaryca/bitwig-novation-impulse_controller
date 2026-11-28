@@ -37,6 +37,20 @@ public class Preferences {
             host.println("Preview while turning: " + value);
         });
 
+        String[] expressionTargets = {
+                "note input", "cursor parameter 1", "cursor parameter 2",
+                "cursor parameter 3", "cursor parameter 4", "cursor parameter 5",
+                "cursor parameter 6", "cursor parameter 7", "cursor parameter 8"
+        };
+        SettableEnumValue modExpressionTarget = host.getPreferences().getEnumSetting(
+                "Mod/expression target", "Input", expressionTargets, "note input");
+        this.modExpressionTarget = targetIndex(modExpressionTarget.get());
+        modExpressionTarget.addValueObserver((String value) -> {
+            this.modExpressionTarget = targetIndex(value);
+            host.println("Mod/expression target: " + value
+                    + " (restart the controller to apply NoteInput routing)");
+        });
+
         Signal sendTemplate = host.getPreferences().getSignalSetting("Template", "MIDI", "Send template");
         sendTemplate.addSignalObserver(new SendTemplateCallback(host, sysexSend));
     }
@@ -57,8 +71,29 @@ public class Preferences {
         return previewWhileTurning;
     }
 
+    /** -1 = NoteInput, 0..7 = cursor remote-control parameter. */
+    public int modExpressionTarget() {
+        return modExpressionTarget;
+    }
+
+    static int targetIndex(String value) {
+        if ("note input".equals(value)) {
+            return -1;
+        }
+        if (value != null && value.startsWith("cursor parameter ")) {
+            try {
+                int index = Integer.parseInt(value.substring("cursor parameter ".length())) - 1;
+                return index >= 0 && index < 8 ? index : -1;
+            } catch (NumberFormatException ignored) {
+                // Fall through to the safe NoteInput target.
+            }
+        }
+        return -1;
+    }
+
     private boolean debug = false;
     private boolean controlLabels = false;
     private boolean sendTemplateAtStartup = true;
     private boolean previewWhileTurning = false;
+    private int modExpressionTarget = -1;
 }
