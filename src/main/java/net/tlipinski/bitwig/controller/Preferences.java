@@ -30,6 +30,13 @@ public class Preferences {
             host.println("Send template at startup: " + value);
         });
 
+        SettableEnumValue previewWhileTurning = host.getPreferences().getEnumSetting("Preview while turning", "Data knob", new String[]{"on", "off"}, "off");
+        this.previewWhileTurning = "on".equals(previewWhileTurning.get());
+        previewWhileTurning.addValueObserver((String value) -> {
+            this.previewWhileTurning = value.equals("on");
+            host.println("Preview while turning: " + value);
+        });
+
         Signal sendTemplate = host.getPreferences().getSignalSetting("Template", "MIDI", "Send template");
         sendTemplate.addSignalObserver(new SendTemplateCallback(host, sysexSend));
     }
@@ -46,7 +53,12 @@ public class Preferences {
         return sendTemplateAtStartup;
     }
 
+    public boolean previewWhileTurning() {
+        return previewWhileTurning;
+    }
+
     private boolean debug = false;
     private boolean controlLabels = false;
     private boolean sendTemplateAtStartup = true;
+    private boolean previewWhileTurning = false;
 }

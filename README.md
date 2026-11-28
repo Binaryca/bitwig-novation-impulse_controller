@@ -330,6 +330,10 @@ The controller preferences contain:
   these labels when it runs in label mode; see [docs/HARDWARE.md](docs/HARDWARE.md).
 - **Send template at startup** - sends the SysEx template automatically when the
   extension starts (on by default).
+- **Preview while turning** - plays a short preview of each preset while the
+  data knob browses (off by default). Auditioning loads the preset per step
+  and grows Bitwig's memory during fast sweeps, which once caused an
+  out-of-memory crash, so keep it off for quick browsing.
 - **Send template** - sends the SysEx template described above on demand.
 
 ## Troubleshooting

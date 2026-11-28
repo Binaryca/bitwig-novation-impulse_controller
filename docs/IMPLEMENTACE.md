@@ -296,8 +296,16 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   `PunchStateTest`, `NovationImpulseExtension`.
 
 - [ ] **Data knob – drobná vylepšení** *(poznámky z implementace 16.11.2026)*
-  a) Preference *Preview při otáčení* – náhledy (audition) jsou teď natvrdo
-  vypnuté kvůli paměti (OOM crash); volitelný přepínač, default off.
+  a) Preference *Preview při otáčení* – **implementováno 28.11.**
+  (`Preferences` „Preview while turning", kategorie Data knob, default
+  off; deterministická sémantika: během otáčení = stav preference,
+  uživatelův browser stav se obnoví při zavření — jedna cesta kódu,
+  `set(previewWhileTurning())`). **Bonus bugfix ze kritiky**: zastaralé
+  `lastPcAt` po selhání otevření browseru (ani po zavření) mohlo způsobit
+  **automatický commit ručně otevřeného browseru** (surprise commit +
+  zavření uživatelovy session) → `lastPcAt = 0` v give-up path i v
+  exists(false) observeru. Ověřit na hardware: off = ticho (dnešní), on =
+  náhled slyšet (OOM varování: rychlé otáčení roste paměť).
   b) Plug-in Presets tab pro VST zařízení – **vyřešeno bez kódu (22.11.)**,
   forcing content type odstraněn. Hardware zjištění: `Device.deviceType()`
   vrací **třídu** device (`'instrument'` i pro VST3 instrumenty), ne

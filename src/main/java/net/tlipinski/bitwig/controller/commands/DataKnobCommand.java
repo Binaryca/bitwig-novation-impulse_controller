@@ -78,6 +78,10 @@ public class DataKnobCommand implements MidiCommand {
             } else {
                 this.ready = false;
                 this.openedAt = 0;
+                // A closed browser invalidates a pending commit condition:
+                // without this a stale last-turn timestamp would commit the
+                // selection of the next manually opened browser session.
+                this.lastPcAt = 0;
                 if (this.auditionDisabled) {
                     browser.shouldAudition().set(this.auditionWasOn);
                     this.auditionDisabled = false;
@@ -146,18 +150,25 @@ public class DataKnobCommand implements MidiCommand {
                         // The browser previews every preset the selection
                         // moves to; during a fast sweep that loads device
                         // state per step and grows the Bitwig JVM heap,
-                        // which crashed once with an out-of-memory error. So
-                        // the audition is disabled while the knob drives the
-                        // browser.
+                        // which crashed once with an out-of-memory error.
+                        // So while the knob drives the browser, the
+                        // audition is forced to the state of the "Preview
+                        // while turning" preference (default off) and the
+                        // user's browser setting is restored afterwards.
                         auditionWasOn = browser.shouldAudition().get();
                         auditionDisabled = true;
-                        browser.shouldAudition().set(false);
+                        browser.shouldAudition().set(controller.getPreferences().previewWhileTurning());
                     } else {
                         // The browser did not open after several attempts;
                         // give up so the retries do not keep firing. The
                         // next turn of the knob starts a new attempt cycle.
+                        // The last-turn timestamp must be cleared as well:
+                        // a stale one would make the commit condition pass
+                        // the next time the user opens the popup browser
+                        // manually, committing and closing their session.
                         pendingOpen = false;
                         browseAttempts = 0;
+                        lastPcAt = 0;
                     }
                 } else if (now - browseSentAt > OPEN_TIMEOUT_MS) {
                     // The open was not confirmed in time; try again.

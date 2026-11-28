@@ -266,9 +266,10 @@ Note: the old preset API (`Device.loadPreset`) is unavailable when the
 extension requires API version 25, so the popup browser API is used instead.
 The knob steps are sent as the browser's own file selection actions, which
 move the visible highlight in the redesigned browser (Bitwig 5/6). While the
-knob drives the browser, its preview (audition) is temporarily disabled -
-each step would otherwise load the preset for preview, which grows Bitwig's
-memory considerably during fast sweeps; the setting is restored when the
+knob drives the browser, the audition is forced to the **Preview while
+turning** preference (off by default): auditioning loads the preset per step
+and grows Bitwig's memory during fast sweeps, which once caused an
+out-of-memory crash; the browser's own preview setting is restored when the
 browser closes.
 
 ## Pedals and keyboard
