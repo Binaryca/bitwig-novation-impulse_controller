@@ -358,6 +358,10 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
 - [x] **Release 1.5** *(18.11.2026)* – tag `v1.5` na `myfork/improvements`,
   changelog v README (Changes in 1.5), release + upload `.bwextension`
   vytvořeny přes GitHub API.
+- [x] **Release 1.8** *(28.11.2026)* – opravy po kritické revizi: target
+  Mod/expression se po startu extensionu nemění uprostřed session (odpovídá
+  routování NoteInput), ručně otevřený browser během retry už nemůže být
+  omylem commitnutý; tag/release + artifact přes GitHub API.
 - [x] **Release 1.7** *(28.11.2026)* – opravy po kritické revizi: reset
   master-fader takeoveru sleduje `cursorTrack.position()` (funguje i pro
   stejnojmenné stopy), audition stav se při browser retry nepřepíše a stale

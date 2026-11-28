@@ -69,12 +69,21 @@ public class DataKnobCommand implements MidiCommand {
         // second browse() call to race in while the browser is still
         // opening), and a confirmed close resets the cycle.
         browser.exists().addValueObserver((boolean open) -> {
+            boolean expectedOpen = this.browseSentAt != 0;
             this.browsing = open;
             this.closing = false;
             this.browseSentAt = 0;
             if (open) {
                 this.pendingOpen = false;
                 this.browseAttempts = 0;
+                if (!expectedOpen) {
+                    // A browser opened without a browse() call from this
+                    // command (for example, manually in Bitwig while an
+                    // open retry was pending). Do not let an old knob turn
+                    // commit or close the user's manual browser session.
+                    this.pendingSteps = 0;
+                    this.lastPcAt = 0;
+                }
             } else {
                 this.ready = false;
                 this.openedAt = 0;
@@ -144,9 +153,12 @@ public class DataKnobCommand implements MidiCommand {
             if (pendingOpen) {
                 if (browseSentAt == 0) {
                     if (browseAttempts < MAX_BROWSE_ATTEMPTS) {
-                        cursorDevice.replaceDeviceInsertionPoint().browse();
                         browseSentAt = now;
                         browseAttempts++;
+                        // Set the marker before browse(): the API may notify
+                        // exists(true) synchronously, and the observer must
+                        // still know that this open was ours.
+                        cursorDevice.replaceDeviceInsertionPoint().browse();
                         // The browser previews every preset the selection
                         // moves to; during a fast sweep that loads device
                         // state per step and grows the Bitwig JVM heap,

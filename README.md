@@ -123,6 +123,14 @@ standing bugs and adds new features:
 - SysEx template sender in the Bitwig controller preferences, optional
   automatic template send at startup
 
+## Changes in 1.8
+
+- Fixed Mod/expression routing after changing its preference: the selected
+  target is now fixed for the running extension, matching the documented
+  restart requirement and preventing duplicate or missing routing
+- Fixed a browser retry race where a manually opened popup could be treated
+  as extension-owned and committed after an earlier knob turn
+
 ## Changes in 1.7
 
 - Fixed the master-fader takeover reset when switching between cursor tracks

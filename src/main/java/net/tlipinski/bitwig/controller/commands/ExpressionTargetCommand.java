@@ -19,6 +19,7 @@ public class ExpressionTargetCommand implements MidiCommand {
 
     public ExpressionTargetCommand(Controller controller) {
         this.controller = controller;
+        this.target = controller.getPreferences().modExpressionTarget();
         for (int i = 0; i < 8; i++) {
             RemoteControl parameter = controller.getTracks().getCursorRemoteControlsPage()
                     .getParameter(i);
@@ -29,16 +30,15 @@ public class ExpressionTargetCommand implements MidiCommand {
 
     @Override
     public boolean triggersWhen(int statusByte, int data1, int data2) {
-        return controller.getPreferences().modExpressionTarget() >= 0
+        return target >= 0
                 && statusByte == Midi.CH1_CC
                 && (data1 == MOD_WHEEL || data1 == EXPRESSION);
     }
 
     @Override
     public void handle(int data1, int data2) {
-        int index = controller.getPreferences().modExpressionTarget();
         RemoteControl parameter = controller.getTracks().getCursorRemoteControlsPage()
-                .getParameter(index);
+                .getParameter(target);
         if (!parameter.exists().get()) {
             return;
         }
@@ -48,4 +48,5 @@ public class ExpressionTargetCommand implements MidiCommand {
     private static final int MOD_WHEEL = 1;
     private static final int EXPRESSION = 11;
     private final Controller controller;
+    private final int target;
 }
