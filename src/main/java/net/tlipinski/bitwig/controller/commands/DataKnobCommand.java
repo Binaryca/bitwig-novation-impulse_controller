@@ -155,7 +155,9 @@ public class DataKnobCommand implements MidiCommand {
                         // audition is forced to the state of the "Preview
                         // while turning" preference (default off) and the
                         // user's browser setting is restored afterwards.
-                        auditionWasOn = browser.shouldAudition().get();
+                        if (!auditionDisabled) {
+                            auditionWasOn = browser.shouldAudition().get();
+                        }
                         auditionDisabled = true;
                         browser.shouldAudition().set(controller.getPreferences().previewWhileTurning());
                     } else {

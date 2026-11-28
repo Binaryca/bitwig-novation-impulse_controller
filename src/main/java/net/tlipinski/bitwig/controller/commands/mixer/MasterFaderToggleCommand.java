@@ -24,6 +24,12 @@ public class MasterFaderToggleCommand implements MidiCommand {
         this.takeover = takeover;
         this.sysexSend = sysexSend;
 
+        controller.getTracks().getCursorTrack().position().markInterested();
+        controller.getTracks().getCursorTrack().position().addValueObserver((int position) -> {
+            if (controller.isMasterFaderFollowsCursor()) {
+                takeover.reset(Midi.FADER_MASTER);
+            }
+        });
         controller.getTracks().getCursorTrack().name().addValueObserver((String name) -> {
             if (controller.isMasterFaderFollowsCursor()) {
                 takeover.reset(Midi.FADER_MASTER);
@@ -50,3 +56,4 @@ public class MasterFaderToggleCommand implements MidiCommand {
     private final FaderSoftTakeover takeover;
     private final SysexSend sysexSend;
 }
+
