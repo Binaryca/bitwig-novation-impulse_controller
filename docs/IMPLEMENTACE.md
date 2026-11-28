@@ -253,8 +253,8 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   Projít mapování pro menší modely (1 fader, 0 tlačítek pod fadery), testy
   proti `ImpulseModel`.
 
-- [x] **Master ↔ cursor track fader** *(v1.6 příprava, implementováno
-  22.11.2026)*
+- [x] **Master ↔ cursor track fader** *(v1.6, implementováno 22.11.2026,
+  **hardware test pending** — uživatel odložil, unit testy 37/37)*
   Master button (CC 17) přepíná, zda fader 9 řídí master track nebo cursor
   track. Trigger: **plugin režim = plain Master** (tam je button dnes
   no-op), **mixer režim = Shift + Master** (plain zůstává mute masteru —
@@ -273,8 +273,8 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
   `commands/mixer/FaderCommand`, `commands/devices/DeviceOnOffCommand`,
   `NovationImpulseExtension`, `FaderCommandTest`.
 
-- [x] **Punch in / out (loop range)** *(v1.6 příprava, implementováno
-  22.11.2026)*
+- [x] **Punch in / out (loop range)** *(v1.6, implementováno 22.11.2026,
+  **hardware test pending** — uživatel odložil, unit testy zelené)*
   **Shift + Loop (mix panel zavřený)**: 1. stisk = punch in
   (`arrangerLoopStart().set(pozice)` + `isArrangerLoopEnabled().set(true)`,
   displej `Punch In`), 2. stisk = punch out
@@ -338,8 +338,10 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
 - [x] **Release 1.5** *(18.11.2026)* – tag `v1.5` na `myfork/improvements`,
   changelog v README (Changes in 1.5), release + upload `.bwextension`
   vytvořeny přes GitHub API.
-- [x] **Verze** – bump na 1.5 (pom.xml); 1.6 po hardware ověření
-  Master↔cursor faderu a punch in/out.
+- [x] **Release 1.6** *(28.11.2026)* – tag `v1.6` na `myfork/improvements`,
+  changelog v README (Changes in 1.6), release + artifact přes GitHub API.
+  Hardware test Master fader follow + Punch odložen uživatelem. CI
+  workflow commit čeká lokálně na `workflow` scope tokenu.
 
 ## Testovací checklist (hardware)
 
