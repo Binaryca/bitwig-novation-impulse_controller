@@ -346,6 +346,11 @@ Doplňková dokumentace: [HARDWARE.md](HARDWARE.md) (hardware a SysEx),
 - [x] **Release 1.5** *(18.11.2026)* – tag `v1.5` na `myfork/improvements`,
   changelog v README (Changes in 1.5), release + upload `.bwextension`
   vytvořeny přes GitHub API.
+- [x] **Release 1.7** *(28.11.2026)* – opravy po kritické revizi: reset
+  master-fader takeoveru sleduje `cursorTrack.position()` (funguje i pro
+  stejnojmenné stopy), audition stav se při browser retry nepřepíše a stale
+  `lastPcAt` už nemůže commitnout ručně otevřený browser. Tag/release se
+  vytvoří přes GitHub API po buildu.
 - [x] **Release 1.6** *(28.11.2026)* – tag `v1.6` na `myfork/improvements`,
   changelog v README (Changes in 1.6), release + artifact přes GitHub API.
   Hardware test Master fader follow + Punch odložen uživatelem. CI

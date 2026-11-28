@@ -123,6 +123,13 @@ standing bugs and adds new features:
 - SysEx template sender in the Bitwig controller preferences, optional
   automatic template send at startup
 
+## Changes in 1.7
+
+- Fixed the master-fader takeover reset when switching between cursor tracks
+  with the same name: the track position is now observed as well as its name
+- Fixed audition-state preservation when the preset browser needs to retry opening
+- Prevented a stale data-knob timestamp from committing a manually opened browser
+
 ## Changes in 1.6
 
 - Added the **master fader follow toggle**: the master button (plugin mode:
@@ -132,8 +139,9 @@ standing bugs and adds new features:
 - Added **punch in/out** for the arranger loop: Shift + Loop sets the loop
   start (the loop is enabled), a second press within 30 seconds sets the
   loop end at the current position; works with the Mix panel closed
-- Replaced the dead CircleCI configuration with a **GitHub Actions
-  workflow** (JDK 21, tests, extension artifact)
+- Removed the dead CircleCI configuration; a GitHub Actions workflow is
+  prepared separately (publishing it requires a token with GitHub `workflow`
+  scope)
 
 ## Changes in 1.5
 
